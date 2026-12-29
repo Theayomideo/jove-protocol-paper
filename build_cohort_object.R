@@ -45,7 +45,9 @@ for (i in seq_len(nrow(md))) {
   dimnames(data_list[[sid]]) <- dimnames(counts)
 
   sf <- fromJSON(file.path(path, "spatial/scalefactors_json.json"))
-  um_per_px <- 55 / sf$spot_diameter_fullres
+  # Space Ranger's spot_diameter_fullres spans a theoretical 65 um spot, so 65 (not the
+  # 55 um capture diameter) converts pixels to um; adjacent spots are then 100 um apart.
+  um_per_px <- 65 / sf$spot_diameter_fullres
   coord_list[[sid]] <- data.frame(x = pos$pixel_col * um_per_px, y = -pos$pixel_row * um_per_px,
                                   cell = spots)
 
