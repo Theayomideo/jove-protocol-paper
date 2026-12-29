@@ -24,14 +24,13 @@ through BioStudies under accession
 
 Open the [MatriSpace web application](https://izzilab-matrispace.share.connect.posit.cloud/)
 and upload `IPF_single_section.rds`. Select `dominant_cell_group` as the
-annotation and follow protocol section 1. The source sample identifier,
-`IPF_4.TD042.B3.1`, is retained in the data description.
+annotation and follow protocol section 1. The section is sample
+`IPF_4.TD042.B3.1` in the original study.
 
 ## Cohort workflow
 
-The analysis uses R 4.6.1, Seurat 5.5.1 and MatriSpace 0.3.0. The source package
-included here is the version used for this protocol. It is kept with the paper
-so that the published MatriSpace repository remains unchanged.
+The analysis uses R 4.6.1, Seurat 5.5.1 and MatriSpace 0.3.0, included here as
+`matrispace_0.3.0.tar.gz`.
 
 1. Download the repository files and place `IPF_cohort_MatriSpace.rds` beside
    `cohort_analysis.Rmd`.
@@ -42,9 +41,10 @@ The notebook follows protocol section 2 and produces the cohort plots, test
 results and R session information. `cohort_helpers.R` contains the donor-level
 summaries, permutation tests and figure settings. `cell_matrix_pairs.csv`
 contains the 1,297 matrisome pairs (`gene_1`, `gene_2`) used for the
-co-expression analysis. Each pair is scored as `gene_2` expression in a spot
-multiplied by `gene_1` expression in its neighbouring spots, with
-`score_matrisome_pair_coexpression()`.
+co-expression analysis. `score_matrisome_pair_coexpression()` scores each pair
+as the square root of `gene_2` expression in a spot multiplied by the
+row-standardized weighted mean of the square root of `gene_1` expression in its
+neighbouring spots.
 
 Values are averaged across spots within sections, sections within tissue blocks,
 and blocks within lungs. Each lung is one biological replicate. Spatial graphs
@@ -70,4 +70,4 @@ Run `source("build_cohort_object.R")` from the folder containing `data/`.
 
 [Package repository](https://github.com/Theayomideo/matrispace) ·
 [Web application](https://izzilab-matrispace.share.connect.posit.cloud/) ·
-[MatriSpace paper](https://doi.org/10.64898/2026.04.26.720198)
+[MatriSpace paper](https://doi.org/10.1242/jcs.264998)
