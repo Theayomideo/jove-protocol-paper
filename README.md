@@ -62,7 +62,7 @@ after repeating pair selection for all 70 assignments of the eight lungs.
 - `data/spaceranger/<section>/spatial/scalefactors_json.json`
 - `data/cell2location_habermann2020/<section>_spot_cell_abundances_5pc.csv`
 - `data/hs_visium_metadata.tsv`
-- `data/hs_visium_merged_histo_annotations.csv`
+- `data/hs_visium_merged_histo_annotations.csv`, from `data/misc/` in the original study's repository (https://github.com/lfranzen/spatial-lung-fibrosis; doi:10.5281/zenodo.11193764)
 
 Run `source("build_cohort_object.R")` from the folder containing `data/`.
 
