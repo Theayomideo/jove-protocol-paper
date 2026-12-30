@@ -84,12 +84,18 @@ pB <- ggplot(long, aes(lung, 100 * fraction, fill = niche)) + geom_col(width = 0
 
 nh <- res("nhood_enrichment_per_lung"); nh_t <- res("nhood_enrichment_tests")
 nh_pairs <- c("interstitial~interstitial", "interstitial~basement", "interstitial~unassigned")
-nh_titles <- c("Interstitial ECM\n× interstitial ECM", "Interstitial ECM\n× basement membrane",
-               "Interstitial ECM\n× unassigned")
+nh_titles <- c("Interstitial–\ninterstitial", "Interstitial–\nbasement membrane", "Interstitial–\nunassigned")
+# P value above a bracket between the groups, as in Figures 4C and 5B.
+p_bracket <- function(y, label) {
+  rng <- diff(range(c(y, 0))); yb <- max(y) + 0.1 * rng
+  list(annotate("segment", x = 1, xend = 2, y = yb, yend = yb, linewidth = 0.3),
+       annotate("text", x = 1.5, y = yb + 0.05 * rng, label = label, size = 2.3, family = "Arial", vjust = 0),
+       scale_y_continuous(expand = expansion(mult = c(0.05, 0.25))))
+}
 pD <- wrap_plots(lapply(seq_along(nh_pairs), function(i) {
   f <- nh_pairs[i]; t <- nh_t[nh_t$feature == f, ]
   box_by_condition(nh, f, nh_titles[i], t$p_value, if (i == 1) "Enrichment z-score" else NULL) +
-    labs(title = paste0(nh_titles[i], "\n", fmt_p(t$p_value), ", BH = ", sprintf("%.3f", t$p_bh))) +
+    labs(title = nh_titles[i]) + p_bracket(nh[[f]], fmt_p(t$p_value)) +
     geom_hline(yintercept = 0, linetype = "dashed", linewidth = 0.25, colour = "grey50")
 }), nrow = 1)
 
@@ -105,7 +111,7 @@ lim <- ceiling(max(abs(comp_long$value)))
 pC <- ggplot(comp_long, aes(lung, cell, fill = value)) + geom_tile(colour = "white", linewidth = 0.4) +
   geom_text(aes(label = sprintf("%.1f", value)), size = 1.9, family = "Arial") +
   scale_fill_gradient2(low = "#2166AC", mid = "white", high = "#B2182B", limits = c(-lim, lim),
-                       name = "Interstitial ECM −\nunassigned (pp)") +
+                       name = "\u0394 vs unassigned\n(pp)") +
   scale_x_discrete(position = "top") + labs(x = NULL, y = NULL) + theme_fig +
   theme(axis.line = element_blank(), axis.ticks = element_blank(), legend.position = "right",
         legend.key.height = unit(14, "pt"))
