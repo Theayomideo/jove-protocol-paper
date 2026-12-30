@@ -53,6 +53,17 @@ weights, matching Figure 4C. Pair co-expression uses row-standardized weights.
 The two top-ranked pairs are tested against the maximum fold change obtained
 after repeating pair selection for all 70 assignments of the eight lungs.
 
+The cohort object holds raw counts and log-normalized data in the `Spatial`
+assay and one Visium image per section. The analysis uses the metadata columns
+`section`, `block`, `lung` and `condition` (controls coded `control`),
+`nCount_Spatial` and `percent_mt` (step 2.4.2), the cell2location proportions
+`prop_*` (step 2.6) and `histology` (step 2.8).
+
+On a Windows laptop (AMD Ryzen AI 9 365, 32 GB RAM, R 4.6.1), the notebook ran
+in about 10 minutes with a peak memory use of about 10 GB. Matrisome scoring
+took 5–10 minutes depending on system load; pair co-expression for the 1,297
+pairs took 12 s, ranking 3 s and the selection test under 1 s.
+
 ## Rebuilding the cohort object
 
 `build_cohort_object.R` reads the original BioStudies files from this layout:
@@ -65,6 +76,24 @@ after repeating pair selection for all 70 assignments of the eight lungs.
 - `data/hs_visium_merged_histo_annotations.csv`, from `data/misc/` in the original study's repository (https://github.com/lfranzen/spatial-lung-fibrosis; doi:10.5281/zenodo.11193764)
 
 Run `source("build_cohort_object.R")` from the folder containing `data/`.
+
+## Validation
+
+`validation/` contains further analyses of the cohort, run from this folder
+after the notebook inputs are in place:
+
+- `cohort_checks.R`: tissue block design, unscaled Figure 4B scores, all
+  Figure 5B correlations, the Figure 5C pair screen and Figure 5D selection
+  test, Figure 5E section means, the Figure 5F spot selection and step timings.
+  It also reads `data/hs_visium_metadata.tsv`.
+- `ecm_niches.R`: ECM niches across the cohort, neighbourhood enrichment and
+  sensitivity to normalization, spot filtering, niche threshold, neighbour graph
+  and the omission of single lungs. It also reads the processed single section
+  from the web application export (step 1.10), saved as
+  `IPF_single_section_processed.rds`.
+- `ecm_niche_figures.R`: Supplementary Figure 2 and the sensitivity plots.
+
+Their output tables are in `validation/tables`.
 
 ## MatriSpace
 

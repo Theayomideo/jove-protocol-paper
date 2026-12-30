@@ -1,0 +1,11 @@
+"step","n"
+"pairs in list",1297
+"pairs with a score in every lung",1294
+"pairs missing in at least one lung",3
+"complete separation, either direction",727
+"  IPF higher in every lung",727
+"  IPF lower in every lung",0
+"IPF higher in every lung and a group mean > 0.05 (screen)",332
+"  of these, log2 fold change > 0",332
+"ranked candidates examined to fill 14",40
+"chosen after repeated-gene caps",14
